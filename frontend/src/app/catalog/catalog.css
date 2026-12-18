@@ -1,0 +1,91 @@
+.page {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #666;
+  margin-top: 0;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.product-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.description {
+  color: #555;
+  font-size: 0.9rem;
+  min-height: 2.5em;
+}
+
+.price {
+  font-weight: bold;
+}
+
+.product-card label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.product-card input[type='number'] {
+  width: 4rem;
+}
+
+.checkout-panel {
+  border-top: 1px solid #ddd;
+  padding-top: 1.5rem;
+}
+
+.checkout-panel label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.checkout-panel input {
+  display: block;
+  width: 100%;
+  padding: 0.4rem;
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+}
+
+.total {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.error {
+  color: #b00020;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

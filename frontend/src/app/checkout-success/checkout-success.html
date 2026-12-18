@@ -1,0 +1,23 @@
+<div class="page">
+  @if (isLoading()) {
+    <p>Checking your payment…</p>
+  } @else if (order()) {
+    <h1>
+      @switch (order()!.status) {
+        @case ('Paid') { Payment received, thank you! }
+        @case ('Pending') { Still confirming your payment… }
+        @default { Payment {{ order()!.status.toLowerCase() }} }
+      }
+    </h1>
+    <p>Order #{{ order()!.orderId }} — total ₹{{ (order()!.totalInPaise / 100).toFixed(2) }}</p>
+    @if (order()!.status === 'Pending') {
+      <p class="hint">
+        Stripe sends us a webhook once the payment finishes. This page checks again every couple of
+        seconds — refresh it if it doesn't update.
+      </p>
+    }
+  } @else {
+    <p>We couldn't find that order.</p>
+  }
+  <a routerLink="/">Back to store</a>
+</div>

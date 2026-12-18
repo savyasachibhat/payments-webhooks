@@ -1,0 +1,50 @@
+<div class="page">
+  <h1>Little India Store</h1>
+  <p class="subtitle">A demo shop to show a real Stripe checkout + webhook flow.</p>
+
+  <div class="products">
+    @for (product of products(); track product.id) {
+      <div class="product-card">
+        <h3>{{ product.name }}</h3>
+        <p class="description">{{ product.description }}</p>
+        <p class="price">{{ formatRupees(product.priceInPaise) }}</p>
+        <label>
+          Quantity
+          <input
+            type="number"
+            min="0"
+            max="100"
+            [value]="quantityFor(product.id)"
+            (input)="setQuantity(product.id, +$any($event.target).value)"
+          />
+        </label>
+      </div>
+    }
+  </div>
+
+  <div class="checkout-panel">
+    <h2>Your details</h2>
+    <label>
+      Name
+      <input type="text" placeholder="e.g. Priya Sharma" [(ngModel)]="customerName" />
+    </label>
+    <label>
+      Email
+      <input type="email" placeholder="e.g. priya@example.com" [(ngModel)]="customerEmail" />
+    </label>
+
+    <p class="total">Total: {{ formatRupees(cartTotalInPaise) }}</p>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button
+      type="button"
+      [disabled]="!hasItemsInCart || isSubmitting()"
+      (click)="proceedToCheckout()"
+    >
+      {{ isSubmitting() ? 'Starting checkout…' : 'Proceed to checkout' }}
+    </button>
+  </div>
+</div>

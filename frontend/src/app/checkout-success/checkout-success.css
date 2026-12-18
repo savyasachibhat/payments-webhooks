@@ -1,0 +1,12 @@
+.page {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+.hint {
+  color: #666;
+  font-size: 0.9rem;
+}
