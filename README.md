@@ -98,6 +98,35 @@ cd backend/tests/PaymentsWebhooks.Tests
 dotnet test
 ```
 
+## What was added in the production-hardening pass
+
+Everything in this section and the next was added in a dedicated follow-up pass, after the
+original checkout/webhook project above was already complete and working. Kept separate from the
+rest of this README on purpose, so it's clear what's original project scope and what's the later
+"what happens when things go wrong at scale" upgrade (the same pass was also applied to
+`10-microservices`, as the portfolio's other "production hardened" project):
+
+- **Resilience** — tool: `Microsoft.Extensions.Http.Resilience` (Polly under the hood). Used to
+  wrap the Stripe Checkout Session HTTP call in a retry → circuit breaker → per-attempt timeout
+  pipeline, plus explicitly disabling Stripe.net's own hidden internal retry
+  (`SystemNetHttpClient`'s `maxNetworkRetries`) so it can't silently compound with the pipeline.
+- **Data consistency** — pattern: `try/catch (DbUpdateException)` around the final save, backed
+  by the existing unique index (no extra package). Used to fix a real concurrency bug in webhook
+  deduplication, where two concurrent Stripe webhook deliveries for the same event could both
+  crash instead of one being safely treated as a duplicate; also documents a second, structurally
+  similar, deliberately *not* fixed race in checkout idempotency.
+- **Observability** — tools: `Serilog.AspNetCore` (structured logging + correlation IDs) and
+  `Microsoft.Extensions.Diagnostics.HealthChecks` + `...HealthChecks.EntityFrameworkCore` (real
+  health checks). Used because none of this existed before - added from a clean slate so request
+  logs can actually be correlated and dependency health is genuinely reported, not assumed.
+- **Architecture** — pattern: Domain/Application/Infrastructure layering (plain folders/
+  namespaces, no extra package). Used as the complementary pattern to `10-microservices`' CQRS,
+  so the portfolio shows two different architectural approaches instead of repeating one.
+- **Load testing** — tool: k6. Used to put a real, measured number on a specific,
+  already-identified idempotency race under concurrency, not just generic throughput numbers.
+
+See below for the full detail on each, including what's verified live vs. not.
+
 ## Production hardening
 
 This project (alongside `10-microservices`) was deliberately upgraded past "demonstrates the
