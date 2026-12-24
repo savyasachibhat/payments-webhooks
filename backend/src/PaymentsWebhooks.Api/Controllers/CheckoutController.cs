@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using PaymentsWebhooks.Api.Models.Dtos;
-using PaymentsWebhooks.Api.Services;
+using PaymentsWebhooks.Api.Application.Checkout;
+using PaymentsWebhooks.Api.Application.Dtos;
 
 namespace PaymentsWebhooks.Api.Controllers;
 

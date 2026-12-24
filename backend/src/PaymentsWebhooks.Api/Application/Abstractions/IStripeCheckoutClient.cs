@@ -1,6 +1,6 @@
-using PaymentsWebhooks.Api.Models.Entities;
+using PaymentsWebhooks.Api.Domain.Entities;
 
-namespace PaymentsWebhooks.Api.Services;
+namespace PaymentsWebhooks.Api.Application.Abstractions;
 
 public record StripeCheckoutSession(string SessionId, string CheckoutUrl);
 

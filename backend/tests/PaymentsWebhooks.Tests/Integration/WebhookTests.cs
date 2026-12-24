@@ -4,9 +4,9 @@ using System.Text;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using PaymentsWebhooks.Api.Data;
-using PaymentsWebhooks.Api.Models.Dtos;
-using PaymentsWebhooks.Api.Models.Entities;
+using PaymentsWebhooks.Api.Application.Dtos;
+using PaymentsWebhooks.Api.Domain.Entities;
+using PaymentsWebhooks.Api.Infrastructure.Persistence;
 
 namespace PaymentsWebhooks.Tests.Integration;
 
@@ -98,4 +98,5 @@ public class WebhookTests : IClassFixture<CustomWebApplicationFactory>
 
         processedCount.Should().Be(1);
     }
+
 }

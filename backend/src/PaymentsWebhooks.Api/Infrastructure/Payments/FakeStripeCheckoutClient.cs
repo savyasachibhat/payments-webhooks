@@ -1,6 +1,7 @@
-using PaymentsWebhooks.Api.Models.Entities;
+using PaymentsWebhooks.Api.Application.Abstractions;
+using PaymentsWebhooks.Api.Domain.Entities;
 
-namespace PaymentsWebhooks.Api.Services;
+namespace PaymentsWebhooks.Api.Infrastructure.Payments;
 
 /// <summary>
 /// Stands in for Stripe during tests, so the test suite never needs a live network call or

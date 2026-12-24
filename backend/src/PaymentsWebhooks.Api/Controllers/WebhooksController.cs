@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using PaymentsWebhooks.Api.Services;
+using PaymentsWebhooks.Api.Application.Abstractions;
+using PaymentsWebhooks.Api.Application.Webhooks;
 using Stripe;
 
 namespace PaymentsWebhooks.Api.Controllers;

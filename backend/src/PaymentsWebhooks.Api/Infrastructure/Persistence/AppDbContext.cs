@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using PaymentsWebhooks.Api.Models.Entities;
+using PaymentsWebhooks.Api.Domain.Entities;
 
-namespace PaymentsWebhooks.Api.Data;
+namespace PaymentsWebhooks.Api.Infrastructure.Persistence;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {

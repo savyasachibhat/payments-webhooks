@@ -3,9 +3,9 @@ using System.Net.Http.Json;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using PaymentsWebhooks.Api.Data;
-using PaymentsWebhooks.Api.Models.Dtos;
-using PaymentsWebhooks.Api.Models.Entities;
+using PaymentsWebhooks.Api.Application.Dtos;
+using PaymentsWebhooks.Api.Domain.Entities;
+using PaymentsWebhooks.Api.Infrastructure.Persistence;
 
 namespace PaymentsWebhooks.Tests.Integration;
 

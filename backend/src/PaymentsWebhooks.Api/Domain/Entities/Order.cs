@@ -1,4 +1,4 @@
-namespace PaymentsWebhooks.Api.Models.Entities;
+namespace PaymentsWebhooks.Api.Domain.Entities;
 
 public enum OrderStatus
 {

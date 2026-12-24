@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PaymentsWebhooks.Api.Models.Dtos;
+namespace PaymentsWebhooks.Api.Application.Dtos;
 
 public record CheckoutItemRequest(
     [Required] int ProductId,

@@ -1,4 +1,4 @@
-namespace PaymentsWebhooks.Api.Models.Entities;
+namespace PaymentsWebhooks.Api.Domain.Entities;
 
 /// <summary>
 /// Stripe can send the same webhook event more than once (it retries if it doesn't get a

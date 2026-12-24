@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using PaymentsWebhooks.Api.Data;
+using PaymentsWebhooks.Api.Infrastructure.Persistence;
 
 #nullable disable
 
@@ -22,7 +22,7 @@ namespace PaymentsWebhooks.Api.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("PaymentsWebhooks.Api.Models.Entities.IdempotentRequest", b =>
+            modelBuilder.Entity("PaymentsWebhooks.Api.Domain.Entities.IdempotentRequest", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -53,10 +53,10 @@ namespace PaymentsWebhooks.Api.Data.Migrations
                     b.HasIndex("IdempotencyKey")
                         .IsUnique();
 
-                    b.ToTable("IdempotentRequests");
+                    b.ToTable("IdempotentRequests", (string)null);
                 });
 
-            modelBuilder.Entity("PaymentsWebhooks.Api.Models.Entities.Order", b =>
+            modelBuilder.Entity("PaymentsWebhooks.Api.Domain.Entities.Order", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -93,10 +93,10 @@ namespace PaymentsWebhooks.Api.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Orders");
+                    b.ToTable("Orders", (string)null);
                 });
 
-            modelBuilder.Entity("PaymentsWebhooks.Api.Models.Entities.OrderItem", b =>
+            modelBuilder.Entity("PaymentsWebhooks.Api.Domain.Entities.OrderItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -124,10 +124,10 @@ namespace PaymentsWebhooks.Api.Data.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("OrderItems");
+                    b.ToTable("OrderItems", (string)null);
                 });
 
-            modelBuilder.Entity("PaymentsWebhooks.Api.Models.Entities.ProcessedWebhookEvent", b =>
+            modelBuilder.Entity("PaymentsWebhooks.Api.Domain.Entities.ProcessedWebhookEvent", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -151,10 +151,10 @@ namespace PaymentsWebhooks.Api.Data.Migrations
                     b.HasIndex("StripeEventId")
                         .IsUnique();
 
-                    b.ToTable("ProcessedWebhookEvents");
+                    b.ToTable("ProcessedWebhookEvents", (string)null);
                 });
 
-            modelBuilder.Entity("PaymentsWebhooks.Api.Models.Entities.Product", b =>
+            modelBuilder.Entity("PaymentsWebhooks.Api.Domain.Entities.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -179,7 +179,7 @@ namespace PaymentsWebhooks.Api.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", (string)null);
 
                     b.HasData(
                         new
@@ -216,16 +216,16 @@ namespace PaymentsWebhooks.Api.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("PaymentsWebhooks.Api.Models.Entities.OrderItem", b =>
+            modelBuilder.Entity("PaymentsWebhooks.Api.Domain.Entities.OrderItem", b =>
                 {
-                    b.HasOne("PaymentsWebhooks.Api.Models.Entities.Order", null)
+                    b.HasOne("PaymentsWebhooks.Api.Domain.Entities.Order", null)
                         .WithMany("Items")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("PaymentsWebhooks.Api.Models.Entities.Order", b =>
+            modelBuilder.Entity("PaymentsWebhooks.Api.Domain.Entities.Order", b =>
                 {
                     b.Navigation("Items");
                 });

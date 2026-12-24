@@ -1,10 +1,11 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
-using PaymentsWebhooks.Api.Data;
-using PaymentsWebhooks.Api.Models.Dtos;
-using PaymentsWebhooks.Api.Models.Entities;
+using PaymentsWebhooks.Api.Application.Abstractions;
+using PaymentsWebhooks.Api.Application.Dtos;
+using PaymentsWebhooks.Api.Domain.Entities;
+using PaymentsWebhooks.Api.Infrastructure.Persistence;
 
-namespace PaymentsWebhooks.Api.Services;
+namespace PaymentsWebhooks.Api.Application.Checkout;
 
 public class ProductNotFoundException(int productId) : Exception($"Product {productId} does not exist.");
 

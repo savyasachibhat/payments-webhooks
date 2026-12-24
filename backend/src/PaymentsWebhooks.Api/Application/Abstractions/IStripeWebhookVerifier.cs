@@ -1,4 +1,4 @@
-namespace PaymentsWebhooks.Api.Services;
+namespace PaymentsWebhooks.Api.Application.Abstractions;
 
 /// <summary>
 /// Wraps Stripe's own signature-checking code. We always use the *real* implementation,

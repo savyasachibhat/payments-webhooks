@@ -1,4 +1,4 @@
-namespace PaymentsWebhooks.Api.Models.Entities;
+namespace PaymentsWebhooks.Api.Domain.Entities;
 
 /// <summary>
 /// If a client's checkout request times out, they'll naturally retry it. Without this,

@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using PaymentsWebhooks.Api.Data;
-using PaymentsWebhooks.Api.Models.Entities;
+using PaymentsWebhooks.Api.Domain.Entities;
+using PaymentsWebhooks.Api.Infrastructure.Persistence;
 using Stripe;
 using Stripe.Checkout;
 
-namespace PaymentsWebhooks.Api.Services;
+namespace PaymentsWebhooks.Api.Application.Webhooks;
 
 public class WebhookService(AppDbContext db)
 {
@@ -41,6 +41,20 @@ public class WebhookService(AppDbContext db)
             EventType = stripeEvent.Type ?? "unknown"
         });
 
-        await db.SaveChangesAsync(cancellationToken);
+        // The AnyAsync check above and this save are not atomic - Stripe can (and does) deliver
+        // the same event twice concurrently. Without the catch below, both requests would pass
+        // the check, and the loser would crash with an unhandled unique-constraint violation
+        // instead of being treated as the harmless duplicate it actually is. The unique index on
+        // StripeEventId is what makes "only one caller wins" guaranteed regardless of timing;
+        // this just makes the loser's outcome (silently do nothing) match the already-processed
+        // early return above, mirroring CheckoutService's identical idempotency-key race.
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException)
+        {
+            db.ChangeTracker.Clear();
+        }
     }
 }

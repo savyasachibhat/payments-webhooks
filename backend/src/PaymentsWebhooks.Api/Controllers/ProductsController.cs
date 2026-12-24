@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PaymentsWebhooks.Api.Data;
-using PaymentsWebhooks.Api.Models.Dtos;
+using PaymentsWebhooks.Api.Application.Dtos;
+using PaymentsWebhooks.Api.Infrastructure.Persistence;
 
 namespace PaymentsWebhooks.Api.Controllers;
 
